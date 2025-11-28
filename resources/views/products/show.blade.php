@@ -79,13 +79,18 @@
       <main>
         <div class="product-hero">
           <div class="gallery">
+            @php
+                $imageUrl = $product->images->isNotEmpty() 
+                    ? asset('storage/' . $product->images->first()->image_path) 
+                    : asset('images/soft-matte-lip-cream.png');
+            @endphp
             <div class="main-image" id="mainImage">
-              <img src="{{ asset($product->image) }}" alt="{{ $product->name }}" />
+              <img src="{{ $imageUrl }}" alt="{{ $product->name }}" />
             </div>
 
             <!-- Thumbnails (Placeholder logic as we only have one image per product currently) -->
             <div class="thumbs" role="tablist" aria-label="Product thumbnails">
-               <button onclick="setMain('{{ asset($product->image) }}')"><img src="{{ asset($product->image) }}" alt="Main"/></button>
+               <button onclick="setMain('{{ $imageUrl }}')"><img src="{{ $imageUrl }}" alt="Main"/></button>
                <!-- Add more placeholders if needed or hide if only 1 image -->
             </div>
           </div>
@@ -154,12 +159,22 @@
                       <button type="button" onclick="changeQty(1)">+</button>
                     </div>
 
-                    <div class="cta">
-                      <button type="submit" class="btn btn-primary">Add to cart</button>
-                    </div>
+                      <div class="cta">
+                        @if($product->stock > 0)
+                            <button type="submit" class="btn btn-primary">Add to cart</button>
+                        @else
+                            <button type="button" class="btn btn-primary" disabled style="background-color: #ccc; cursor: not-allowed;">Out of Stock</button>
+                        @endif
+                      </div>
                   </div>
 
-                  <div class="meta">In stock • Free shipping over ₱1,500</div>
+                  <div class="meta">
+                      @if($product->stock > 0)
+                          In stock • Free shipping over ₱1,500
+                      @else
+                          Out of Stock
+                      @endif
+                  </div>
                 </div>
             </form>
 

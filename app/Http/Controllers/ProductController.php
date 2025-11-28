@@ -27,39 +27,7 @@ class ProductController extends Controller
         $products = $query->paginate(12);
         
         // If no products in DB, provide dummy data for visualization
-        if ($products->isEmpty()) {
-            $dummyItems = collect([
-                (object) [
-                    'id' => 1,
-                    'name' => 'Matte Lipstick',
-                    'price' => 25.00,
-                    'category' => (object) ['name' => 'Makeup'],
-                    'image' => 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-1.2.1&auto=format&fit=crop&w=687&q=80'
-                ],
-                (object) [
-                    'id' => 2,
-                    'name' => 'Eyeshadow Palette',
-                    'price' => 45.00,
-                    'category' => (object) ['name' => 'Makeup'],
-                    'image' => 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?ixlib=rb-1.2.1&auto=format&fit=crop&w=735&q=80'
-                ],
-                (object) [
-                    'id' => 3,
-                    'name' => 'Hydrating Serum',
-                    'price' => 35.00,
-                    'category' => (object) ['name' => 'Skincare'],
-                    'image' => 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-1.2.1&auto=format&fit=crop&w=687&q=80'
-                ],
-            ]);
 
-            $products = new LengthAwarePaginator(
-                $dummyItems,
-                $dummyItems->count(),
-                12,
-                1,
-                ['path' => request()->url()]
-            );
-        }
         return view('products.index', compact('products'));
     }
 

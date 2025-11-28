@@ -110,7 +110,14 @@
 
     <div class="shop-container">
         <div class="container">
-            <h1 class="page-title">Shop All Products</h1>
+            <div class="flex justify-between items-center mb-10">
+                <h1 class="page-title mb-0">Shop All Products</h1>
+                @if(Auth::user() && Auth::user()->role === 'admin')
+                    <a href="{{ route('admin.products.create') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring ring-gray-300 disabled:opacity-25 transition ease-in-out duration-150">
+                        Add Product
+                    </a>
+                @endif
+            </div>
             
             @if($products->isEmpty())
                 <div style="text-align: center; padding: 40px; color: #666;">
@@ -122,8 +129,8 @@
                     @foreach($products as $product)
                         <a href="{{ route('products.show', $product->id) }}" class="product-card">
                             <div class="product-card-img">
-                                @if($product->image)
-                                    <img src="{{ asset($product->image) }}" alt="{{ $product->name }}">
+                                @if($product->images->isNotEmpty())
+                                    <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}">
                                 @else
                                     <span class="text-gray-400">No Image</span>
                                 @endif

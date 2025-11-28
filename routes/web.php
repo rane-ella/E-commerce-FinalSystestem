@@ -24,7 +24,7 @@ Route::get('/products/{product}', [ProductController::class, 'show'])->name('pro
 Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
 
 Route::get('/dashboard', function () {
-    $products = \App\Models\Product::with('category')->latest()->take(8)->get();
+    $products = App\Models\Product::whereIn('id', [1, 2, 3, 4])->get();
     return view('dashboard', compact('products'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -57,6 +57,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
 
     // Admin dashboard
+    // Admin dashboard
     Route::get('/', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
@@ -65,6 +66,7 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
     Route::resource('products', AdminProductController::class, [
         'as' => 'admin' // route names like admin.products.index
     ]);
+    Route::patch('/products/{product}/out-of-stock', [AdminProductController::class, 'markOutOfStock'])->name('admin.products.outOfStock');
 
     // Category management (optional)
     Route::resource('categories', AdminCategoryController::class, [

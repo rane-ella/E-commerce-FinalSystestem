@@ -121,8 +121,8 @@
                     @foreach($products as $product)
                         <a href="{{ route('products.show', $product) }}" class="product-card">
                             <div class="product-card-img">
-                                @if($product->image)
-                                    <img src="{{ asset($product->image) }}" alt="{{ $product->name }}">
+                                @if($product->images->isNotEmpty())
+                                    <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}">
                                 @else
                                     <span class="text-gray-400">No Image</span>
                                 @endif

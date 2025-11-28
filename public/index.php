@@ -1,6 +1,10 @@
 <?php
 
 use Illuminate\Foundation\Application;
+
+// Increase max execution time to prevent timeouts
+set_time_limit(300);
+
 use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));

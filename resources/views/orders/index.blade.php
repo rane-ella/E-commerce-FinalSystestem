@@ -257,7 +257,11 @@
                         @foreach($order->items as $item)
                             <div class="item-row">
                                 <div class="item-thumb">
-                                    <img src="{{ asset($item->product->image) }}" alt="{{ $item->product->name }}">
+                                    @if($item->product->images->isNotEmpty())
+                                        <img src="{{ asset('storage/' . $item->product->images->first()->image_path) }}" alt="{{ $item->product->name }}">
+                                    @else
+                                        <div style="width:100%; height:100%; background-color:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#888; font-size:0.7em;">No Img</div>
+                                    @endif
                                 </div>
                                 <div class="item-details">
                                     <strong>{{ $item->product->name }}</strong>

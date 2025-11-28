@@ -266,7 +266,11 @@
             
             @foreach($cartItems as $item)
                 <div style="display: flex; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                    <img src="{{ asset($item->product->image) }}" alt="{{ $item->product->name }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                    @if($item->product->images->isNotEmpty())
+                        <img src="{{ asset('storage/' . $item->product->images->first()->image_path) }}" alt="{{ $item->product->name }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                    @else
+                        <div style="width: 50px; height: 50px; background-color: #f0f0f0; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.6em; color: #888;">No Img</div>
+                    @endif
                     <div>
                         <div style="font-weight: 600; font-size: 0.9em;">{{ $item->product->name }}</div>
                         <div style="font-size: 0.8em; color: #666;">Qty: {{ $item->quantity }}</div>

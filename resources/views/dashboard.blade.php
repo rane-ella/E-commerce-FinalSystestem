@@ -231,6 +231,9 @@
     <div class="dashboard-container">
         <section class="hero-section">
             <div class="container">
+                @if(Auth::user() && Auth::user()->role === 'admin')
+                    <h2 class="text-4xl md:text-5xl font-serif text-center text-[#e76f51] mb-8 font-bold">Welcome to Admin Home</h2>
+                @endif
                 <img src="{{ asset('images/hero-logo.jpg') }}" alt="GlowBabe Logo" class="mx-auto mb-8" style="max-width: 400px; width: 100%; height: auto;">
                 
                 <p class="hero-tagline">
@@ -271,60 +274,32 @@
             </div>
         </section>
 
-        <section class="value-prop-section">
-            <div class="container">
-                <div class="value-props">
-                    <div class="value-item">
-                        <span class="icon">🐾</span>
-                        <p>100% Cruelty-Free</p>
-                    </div>
-                    <div class="value-item">
-                        <span class="icon">🌿</span>
-                        <p>Natural Ingredients</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+
 
         <section class="bestsellers-section">
             <div class="container">
                 <h2 class="section-title">GlowBabe Best Sellers</h2>
                 <div class="product-grid">
-                    <a href="{{ route('products.show', 1) }}" class="product-card">
+                    @foreach($products as $product)
+                    <a href="{{ route('products.show', $product->id) }}" class="product-card">
                         <div class="product-card-img">
-                            <img src="{{ asset('images/soft-matte-lip-cream.png') }}" alt="Soft Matte Lip Cream" style="width: 100%; height: 100%; object-fit: cover;">
+                            @if($product->images->isNotEmpty())
+                                <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                            @else
+                                <img src="{{ asset('images/soft-matte-lip-cream.png') }}" alt="{{ $product->name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                            @endif
                         </div>
                         <div class="rating">⭐⭐⭐⭐⭐</div>
-                        <h4>Soft Matte Lip Cream</h4>
-                        <p class="price">₱249.00</p>
+                        <h4>{{ $product->name }}</h4>
+                        <p class="price">₱{{ number_format($product->price, 2) }}</p>
                     </a>
-                    <a href="{{ route('products.show', 2) }}" class="product-card">
-                        <div class="product-card-img">
-                            <img src="{{ asset('images/flawless-finish-foundation.png') }}" alt="Flawless Finish Foundation" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <div class="rating">⭐⭐⭐⭐</div>
-                        <h4>Flawless Finish Foundation</h4>
-                        <p class="price">₱499.00</p>
-                    </a>
-                    <a href="{{ route('products.show', 3) }}" class="product-card">
-                        <div class="product-card-img">
-                            <img src="{{ asset('images/hydrating-day-cream.png') }}" alt="Hydrating Day Cream" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <div class="rating">⭐⭐⭐⭐⭐</div>
-                        <h4>Hydrating Day Cream</h4>
-                        <p class="price">₱799.00</p>
-                    </a>
-                    <a href="{{ route('products.show', 4) }}" class="product-card">
-                        <div class="product-card-img">
-                            <img src="{{ asset('images/eyeshadow-palette.png') }}" alt="Eyeshadow Palette - Warm Neutrals" style="width: 100%; height: 100%; object-fit: cover;">
-                        </div>
-                        <div class="rating">⭐⭐⭐⭐</div>
-                        <h4>Eyeshadow Palette - Warm Neutrals</h4>
-                        <p class="price">₱650.00</p>
-                    </a>
+                    @endforeach
                 </div>
                 <div style="text-align: center; margin-top: 40px;">
                     <a href="{{ route('products.index') }}" class="cta-button" style="background-color: #555;">View All Products</a>
+                    @if(Auth::user() && Auth::user()->role === 'admin')
+                        <a href="{{ route('admin.products.create') }}" class="cta-button" style="background-color: #555; margin-left: 15px;">Add Product</a>
+                    @endif
                 </div>
             </div>
         </section>

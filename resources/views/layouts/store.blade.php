@@ -32,12 +32,21 @@
                 <div class="mt-6 flex-1 flex flex-col overflow-y-auto">
                     <nav class="flex-1 px-3 space-y-1">
                         <!-- Main Links -->
-                        <a href="{{ route('dashboard') }}" class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-900 hover:bg-rose-50 hover:text-rose-gold">
-                            Home
-                        </a>
-                        <a href="{{ route('products.index') }}" class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-rose-50 hover:text-rose-gold">
-                            Shop
-                        </a>
+                        @if(Auth::check() && Auth::user()->role === 'admin')
+                            <a href="{{ route('admin.dashboard') }}" class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-900 hover:bg-rose-50 hover:text-rose-gold">
+                                Admin Dashboard
+                            </a>
+                            <a href="{{ route('dashboard') }}" class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-rose-50 hover:text-rose-gold">
+                                Admin Home
+                            </a>
+                        @else
+                            <a href="{{ route('dashboard') }}" class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-900 hover:bg-rose-50 hover:text-rose-gold">
+                                Home
+                            </a>
+                            <a href="{{ route('products.index') }}" class="group flex items-center px-2 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-rose-50 hover:text-rose-gold">
+                                Shop
+                            </a>
+                        @endif
                         
                         <!-- Categories Section -->
                         <div class="pt-4">
@@ -239,6 +248,7 @@
             </div>
 
             <div class="header-right">
+                @unless(Auth::check() && Auth::user()->role === 'admin')
                 <form action="{{ route('products.index') }}" method="GET" class="search-container">
                     <span class="search-icon">🔍</span>
                     <input type="text" name="search" placeholder="Search products..." value="{{ request('search') }}">
@@ -248,9 +258,10 @@
                     🛒
                     <span class="absolute -top-1 -right-1 bg-indigo-600 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
                 </a>
+                @endunless
                 
                 <!-- Profile Dropdown -->
-                <div class="relative" x-data="{ open: false }">
+                <div class="relative mr-5" x-data="{ open: false }">
                     <button @click="open = !open" @click.away="open = false" class="icon-btn focus:outline-none">
                         👤
                     </button>
@@ -271,9 +282,18 @@
                             <a href="{{ route('profile.show') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                                 {{ __('My Profile') }}
                             </a>
-                            <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                {{ __('My Purchases') }}
-                            </a>
+                            @if(Auth::user()->role === 'admin')
+                                <a href="{{ route('admin.orders.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    {{ __('Manage Orders') }}
+                                </a>
+                                <a href="{{ route('admin.products.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    {{ __('Product List') }}
+                                </a>
+                            @else
+                                <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    {{ __('My Purchases') }}
+                                </a>
+                            @endif
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <a href="{{ route('logout') }}" onclick="event.preventDefault(); this.closest('form').submit();" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
@@ -327,8 +347,13 @@
                 <div class="flow-root">
                     <div class="-my-6 divide-y divide-gray-200">
                         <div class="space-y-2 py-6">
-                            <a href="{{ route('dashboard') }}" class="-mx-3 block rounded-lg px-3 py-2 text-base font-medium leading-7 text-gray-900 hover:bg-gray-50">Home</a>
-                            <a href="{{ route('products.index') }}" class="-mx-3 block rounded-lg px-3 py-2 text-base font-medium leading-7 text-gray-900 hover:bg-gray-50">Shop</a>
+                            @if(Auth::check() && Auth::user()->role === 'admin')
+                                <a href="{{ route('admin.dashboard') }}" class="-mx-3 block rounded-lg px-3 py-2 text-base font-medium leading-7 text-gray-900 hover:bg-gray-50">Admin Dashboard</a>
+                                <a href="{{ route('dashboard') }}" class="-mx-3 block rounded-lg px-3 py-2 text-base font-medium leading-7 text-gray-900 hover:bg-gray-50">Admin Home</a>
+                            @else
+                                <a href="{{ route('dashboard') }}" class="-mx-3 block rounded-lg px-3 py-2 text-base font-medium leading-7 text-gray-900 hover:bg-gray-50">Home</a>
+                                <a href="{{ route('products.index') }}" class="-mx-3 block rounded-lg px-3 py-2 text-base font-medium leading-7 text-gray-900 hover:bg-gray-50">Shop</a>
+                            @endif
                             
                             <div class="pt-4 pb-2">
                                 <p class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Categories</p>

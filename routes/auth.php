@@ -28,6 +28,13 @@ Route::middleware('guest')->group(function () {
     Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
         ->name('password.email');
 
+    // Admin Forgot Password
+    Route::get('admin/forgot-password', [\App\Http\Controllers\Auth\AdminPasswordResetLinkController::class, 'create'])
+        ->name('admin.password.request');
+
+    Route::post('admin/forgot-password', [\App\Http\Controllers\Auth\AdminPasswordResetLinkController::class, 'store'])
+        ->name('admin.password.email');
+
     Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
         ->name('password.reset');
 

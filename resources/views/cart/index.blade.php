@@ -219,7 +219,7 @@
         $subtotal = $cartItems->sum(function($item) {
             return $item->product->price * $item->quantity;
         });
-        $shipping = 100.00; // Flat rate for now
+        $shipping = $cartItems->isEmpty() ? 0 : 100.00;
         $total = $subtotal + $shipping;
     @endphp
 
@@ -232,7 +232,11 @@
                 @foreach($cartItems as $item)
                     <div class="cart-item-card">
                         <div class="item-image">
-                            <img src="{{ asset($item->product->image) }}" alt="{{ $item->product->name }}">
+                            @if($item->product->images->isNotEmpty())
+                                <img src="{{ asset('storage/' . $item->product->images->first()->image_path) }}" alt="{{ $item->product->name }}">
+                            @else
+                                <div style="width:100%; height:100%; background-color:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#888; font-size:0.8em;">No Image</div>
+                            @endif
                         </div>
                         <div class="item-details">
                             <h3>{{ $item->product->name }}</h3>

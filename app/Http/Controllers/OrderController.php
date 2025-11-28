@@ -94,6 +94,9 @@ class OrderController extends Controller
                 'quantity' => $item->quantity,
                 'price' => $item->product->price,
             ]);
+
+            // Deduct stock
+            $item->product->decrement('stock', $item->quantity);
         }
 
         // Clear cart
@@ -120,6 +123,11 @@ class OrderController extends Controller
         }
 
         if (in_array($order->status, ['pending', 'processing'])) {
+            // Restore stock
+            foreach ($order->items as $item) {
+                $item->product->increment('stock', $item->quantity);
+            }
+
             $order->update(['status' => 'canceled']);
             return redirect()->back()->with('status', 'Order canceled successfully.');
         }

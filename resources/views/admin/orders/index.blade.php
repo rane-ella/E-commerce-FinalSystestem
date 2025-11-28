@@ -1,7 +1,5 @@
-@extends('admin.layouts.app')
-
-@section('content')
-<div class="container mx-auto px-6 py-8">
+<x-store-layout>
+<div class="container mx-auto px-6 py-8 max-w-7xl">
     <h3 class="text-gray-700 text-3xl font-medium">Order Management</h3>
 
     <div class="mt-8">
@@ -31,12 +29,10 @@
                                     <div class="text-sm leading-5 text-gray-500">{{ $order->user->email }}</div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-no-wrap border-b border-gray-200">
-                                    {{-- Assuming contact info is on user or order, using dummy for now if not in DB --}}
-                                    <span class="text-sm leading-5 text-gray-500">N/A</span>
+                                    <span class="text-sm leading-5 text-gray-500">{{ $order->user->phone ?? 'N/A' }}</span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-no-wrap border-b border-gray-200">
-                                     {{-- Assuming address is on user or order, using dummy for now if not in DB --}}
-                                    <span class="text-sm leading-5 text-gray-500">N/A</span>
+                                    <span class="text-sm leading-5 text-gray-500">{{ $order->user->address ?? 'N/A' }}</span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-no-wrap border-b border-gray-200">
                                     ${{ number_format($order->total_amount, 2) }}
@@ -57,7 +53,7 @@
                                     <form action="{{ route('admin.orders.update', $order) }}" method="POST" class="inline-block">
                                         @csrf
                                         @method('PATCH')
-                                        <select name="status" onchange="this.form.submit()" class="block appearance-none w-full bg-white border border-gray-400 hover:border-gray-500 px-4 py-2 pr-8 rounded shadow leading-tight focus:outline-none focus:shadow-outline text-xs">
+                                        <select name="status" onchange="this.form.submit()" {{ in_array($order->status, ['completed', 'canceled']) ? 'disabled' : '' }} class="block appearance-none w-full bg-white border border-gray-400 hover:border-gray-500 px-4 py-2 pr-8 rounded shadow leading-tight focus:outline-none focus:shadow-outline text-xs {{ in_array($order->status, ['completed', 'canceled']) ? 'opacity-50 cursor-not-allowed' : '' }}">
                                             <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>Pending</option>
                                             <option value="ready_to_ship" {{ $order->status == 'ready_to_ship' ? 'selected' : '' }}>Ready to Ship</option>
                                             <option value="shipped" {{ $order->status == 'shipped' ? 'selected' : '' }}>Shipped</option>
@@ -76,4 +72,4 @@
         </div>
     </div>
 </div>
-@endsection
+</x-store-layout>

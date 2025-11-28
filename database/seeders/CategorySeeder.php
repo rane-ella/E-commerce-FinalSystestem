@@ -12,17 +12,18 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
+        // Clear existing categories
+        Category::truncate();
+
         $categories = [
-            'Electronics',
-            'Clothing',
-            'Books',
-            'Sports',
-            'Toys',
-            'Cosmetics'
+            'Lips',
+            'Face',
+            'Skincare',
+            'Eyes'
         ];
 
         foreach ($categories as $category) {
-            Category::create(['name' => $category]);
+            Category::create(['name' => $category, 'slug' => \Illuminate\Support\Str::slug($category)]);
         }
     }
 }
